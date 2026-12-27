@@ -4,7 +4,8 @@
 
 
 static GPIO_Handle G1;
-static I2C_Handle I1;
+static I2C_Handle  I1;
+float       off_x, off_y, off_z;     //resting offset values for calibration
 
 
 static void I2C1_Start(void)
@@ -167,4 +168,27 @@ void MPU6050_ReadAccel(int16_t *ax, int16_t *ay, int16_t *az)
     *ax = (int16_t)((raw[0] << 8) | raw[1]);
     *ay = (int16_t)((raw[2] << 8) | raw[3]);
     *az = (int16_t)((raw[4] << 8) | raw[5]);
+}
+
+
+
+void MPU6050_Calibrate(void)
+{
+    int32_t sum_x = 0, sum_y = 0, sum_z = 0;
+    int16_t ax, ay, az;
+
+    for (uint16_t i = 0; i < CALIB_SAMPLES; i++)
+    {
+        MPU6050_ReadAccel(&ax, &ay, &az);
+
+        sum_x += ax;
+        sum_y += ay;
+        sum_z += az;
+
+        Systick_delay(5);
+    }
+
+    off_x = (float)sum_x / CALIB_SAMPLES;
+    off_y = (float)sum_y / CALIB_SAMPLES;
+    off_z = (float)sum_z / CALIB_SAMPLES;
 }

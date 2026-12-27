@@ -58,6 +58,10 @@ EXT_SYNC: Configures FSYNC Pin Sampling
 #define MPU6050_DEVICE_ADDR                0x68
 
 
+#define CALIB_SAMPLES                      500
+#define SAMPLE_DELAY_MS                    10
+
+
 void    MPU6050_Init(void);
 uint8_t MPU6050_ReadByte(uint8_t reg_addr);
 void    MPU6050_WriteByte(uint8_t reg_addr, uint8_t data);
@@ -69,6 +73,7 @@ uint16_t MPU6050_Read_AccelX(void);
 uint16_t MPU6050_Read_AccelY(void);
 uint16_t MPU6050_Read_AccelZ(void);
 void     MPU6050_ReadAccel(int16_t *ax, int16_t *ay, int16_t *az);
+void     MPU6050_Calibrate(void);
 
 
 #endif
