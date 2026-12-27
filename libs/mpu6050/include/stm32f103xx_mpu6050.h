@@ -64,5 +64,11 @@ void    MPU6050_WriteByte(uint8_t reg_addr, uint8_t data);
 uint8_t MPU6050_Check(void);
 uint8_t MPU6050_Verify_Wakeup(void);
 
+//Acceleration
+uint16_t MPU6050_Read_AccelX(void);
+uint16_t MPU6050_Read_AccelY(void);
+uint16_t MPU6050_Read_AccelZ(void);
+void     MPU6050_ReadAccel(int16_t *ax, int16_t *ay, int16_t *az);
+
 
 #endif

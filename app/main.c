@@ -30,8 +30,11 @@ int main()
 
     while(1)
     {
-        led_toggle();
-        Systick_delay(100);
+        int16_t ax, ay, az;
+
+        MPU6050_ReadAccel(&ax, &ay, &az);
+        logINFO("Acceleration (Raw): X: %d, Y: %d, Z: %d", ax, ay, az);
+        Systick_delay(1000);
     }
     return 0;
 }

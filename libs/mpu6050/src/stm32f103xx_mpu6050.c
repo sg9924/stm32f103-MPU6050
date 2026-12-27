@@ -122,3 +122,49 @@ uint8_t MPU6050_Verify_Wakeup(void)
     else
         return 0; //FAILURE: Sensor is still sleeping
 }
+
+
+
+//Read Accelration fo each Axis
+//Sending High byte register addr and read 2 bytes: high first, then l
+uint16_t MPU6050_Read_AccelX(void)
+{
+    uint8_t value[2] = {0,0};
+    I2C_Master_Send(&I1, (uint8_t*)ACCEL_XOUT_H, 1, MPU6050_DEVICE_ADDR, I2C_REPEAT_START_ENABLE);
+    I2C_Master_Receive(&I1, value, 2, MPU6050_DEVICE_ADDR, I2C_REPEAT_START_DISABLE);
+    return (uint16_t)(value[0]<<8 | value[1]);
+}
+
+
+uint16_t MPU6050_Read_AccelY(void)
+{
+    uint8_t value[2] = {0,0};
+    I2C_Master_Send(&I1, (uint8_t*)ACCEL_YOUT_H, 1, MPU6050_DEVICE_ADDR, I2C_REPEAT_START_ENABLE);
+    I2C_Master_Receive(&I1, value, 2, MPU6050_DEVICE_ADDR, I2C_REPEAT_START_DISABLE);
+    return (uint16_t)(value[0]<<8 | value[1]);
+}
+
+
+uint16_t MPU6050_Read_AccelZ(void)
+{
+    uint8_t value[2] = {0,0};
+    I2C_Master_Send(&I1, (uint8_t*)ACCEL_ZOUT_H, 1, MPU6050_DEVICE_ADDR, I2C_REPEAT_START_ENABLE);
+    I2C_Master_Receive(&I1, value, 2, MPU6050_DEVICE_ADDR, I2C_REPEAT_START_DISABLE);
+    return (uint16_t)(value[0]<<8 | value[1]);
+}
+
+
+
+//Read All Acceleration Values in one I2C Transaction
+void MPU6050_ReadAccel(int16_t *ax, int16_t *ay, int16_t *az)
+{
+    uint8_t raw[6];
+    uint8_t addr   = ACCEL_OUT_START;
+
+    I2C_Master_Send(&I1, &addr, 1, MPU6050_DEVICE_ADDR, I2C_REPEAT_START_ENABLE);
+    I2C_Master_Receive(&I1, raw, 6, MPU6050_DEVICE_ADDR, I2C_REPEAT_START_DISABLE);
+
+    *ax = (int16_t)((raw[0] << 8) | raw[1]);
+    *ay = (int16_t)((raw[2] << 8) | raw[3]);
+    *az = (int16_t)((raw[4] << 8) | raw[5]);
+}
